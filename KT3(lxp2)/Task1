@@ -1,0 +1,43 @@
+using System;
+
+public class Student
+{
+    private int _grade;
+    protected string _name;
+    internal int StudentId;
+
+    public Student(string name, int id)
+    {
+        _name = name;
+        StudentId = id;
+        _grade = 0;
+    }
+
+    public void ShowGrade()
+    {
+        Console.WriteLine($"Студент {_name} (ID: {StudentId}) имеет оценку: {_grade}");
+    }
+
+    protected void SetGrade(int newGrade)
+    {
+        if (newGrade >= 1 && newGrade <= 5)
+        {
+            _grade = newGrade;
+        }
+    }
+
+    internal void PrintInternalReport()
+    {
+        Console.WriteLine($"Внутренний отчет: Студент {_name}, оценка: {_grade}");
+    }
+}
+
+class Program
+{
+    static void Main()
+    {
+        Student s = new Student("Иван", 101);
+        s.ShowGrade();
+        s.PrintInternalReport();
+    }
+}
