@@ -1,0 +1,36 @@
+using System;
+
+public class Book
+{
+    public string Title; 
+    private int _pages;                                     
+    public int Pages
+    {
+        get { return _pages; }
+        set 
+        {    
+            if (value >= 1) 
+            {
+                _pages = value;
+            }
+            else
+            {
+                Console.WriteLine("Ошибка: количество страниц не может быть меньше 1.");
+            }
+        }
+    }
+    public void PrintI nfo()
+    {
+        Console.WriteLine($"Книга: {Title}, страниц: {Pages}");
+    }
+}
+class Program
+{
+    static void Main()
+    {
+        Book b = new Book();
+        b.Title = "Преступление и наказание";
+        b.Pages = 500;
+        b.PrintInfo(); 
+    }
+}
