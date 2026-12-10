@@ -1,0 +1,37 @@
+using System;
+
+public class Student
+{
+    internal int StudentId;
+    protected string _name;
+
+    public Student(string name, int id)
+    {
+        _name = name;
+        StudentId = id;
+    }
+
+    internal void PrintInternalReport()
+    {
+        Console.WriteLine($"Отчет: Студент {_name}, ID: {StudentId}");
+    }
+}
+
+public class StudentManager
+{
+    public void Manage(Student student)
+    {
+        Console.WriteLine($"Менеджер проверяет ID: {student.StudentId}");
+        student.PrintInternalReport();
+    }
+}
+
+class Program
+{
+    static void Main()
+    {
+        Student s = new Student("Иван", 101);
+        StudentManager manager = new StudentManager();
+        manager.Manage(s);
+    }
+}
