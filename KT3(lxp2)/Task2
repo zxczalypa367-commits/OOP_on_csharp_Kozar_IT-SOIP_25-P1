@@ -1,0 +1,50 @@
+using System;
+
+public class Student
+{
+    private int _grade;
+    protected string _name;
+
+    public Student(string name)
+    {
+        _name = name;
+        _grade = 0;
+    }
+
+    protected void SetGrade(int newGrade)
+    {
+        if (newGrade >= 1 && newGrade <= 5) _grade = newGrade;
+    }
+
+    public void ShowGrade()
+    {
+        Console.WriteLine($"Студент {_name}, оценка: {_grade}");
+    }
+}
+
+public class AdvancedStudent : Student
+{
+    public AdvancedStudent(string name) : base(name) { }
+
+    public void PassExam(int grade)
+    {
+        SetGrade(grade); 
+        Console.WriteLine($"Студент {_name} сдал экзамен на {grade}.");
+    }
+
+    public void DoResearch()
+    {
+        Console.WriteLine($"Студент {_name} проводит исследование.");
+    }
+}
+
+class Program
+{
+    static void Main()
+    {
+        AdvancedStudent adv = new AdvancedStudent("Анна");
+        adv.PassExam(5);
+        adv.ShowGrade();
+        adv.DoResearch();
+    }
+}
