@@ -1,0 +1,39 @@
+using System;
+
+public class Student
+{
+    private int _secretGrade = 5;
+    protected string _protectedName = "Секрет";
+    
+    public void PublicMethod()
+    {
+        Console.WriteLine("Public метод успешно вызван.");
+    }
+
+    private void PrivateMethod()
+    {
+        Console.WriteLine("Private метод (вызов изнутри).");
+    }
+
+    protected void ProtectedMethod()
+    {
+        Console.WriteLine("Protected метод (вызов изнутри).");
+    }
+}
+
+class Program
+{
+    static void Main()
+    {
+        Student s = new Student();
+        
+        s.PublicMethod(); 
+        
+        // Раскомментируй строки ниже, чтобы увидеть ошибки доступа:
+        
+        // s._secretGrade = 10;   
+        // s.PrivateMethod();     
+        // s.ProtectedMethod();   
+        // s._protectedName = ""; 
+    }
+}
