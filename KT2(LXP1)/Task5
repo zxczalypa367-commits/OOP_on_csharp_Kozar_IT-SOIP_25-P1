@@ -1,0 +1,53 @@
+using System;
+
+public class Player
+{
+    public string Name;
+    private int _health;
+
+    public int Health
+    {
+        get { return _health; }
+        set 
+        {
+            if (value < 0) _health = 0; 
+            else _health = value;
+        }
+    }
+
+    public void TakeDamage(int damage)
+    {
+        Console.WriteLine($"{Name} получает {damage} урона!");
+        Health = Health - damage; 
+    }
+
+    public void ShowStatus()
+    {
+        Console.WriteLine($"Игрок {Name}, HP: {Health}");
+    }
+}
+
+class Program
+{
+    static void Main()
+    {
+        Player p1 = new Player();
+        p1.Name = "Рыцарь";
+        p1.Health = 100;
+
+        Player p2 = new Player();
+        p2.Name = "Маг";
+        p2.Health = 50;
+
+        p1.ShowStatus(); 
+        p2.ShowStatus(); 
+
+        Console.WriteLine("\n--- Бой ---");
+        p1.TakeDamage(30); 
+        p2.TakeDamage(60); 
+
+        Console.WriteLine("\n--- Итог ---");
+        p1.ShowStatus(); 
+        p2.ShowStatus(); 
+    }
+}
