@@ -1,0 +1,48 @@
+using System;
+
+public class Book
+{
+    public string Title;
+    public string Author;
+    public int Year;
+
+    public Book()
+    {
+        Title = "Неизвестно";
+        Author = "Неизвестно";
+        Year = 0;
+    }
+
+    public Book(string title, string author, int year)
+    {
+        Title = title;
+        Author = author;
+        Year = year;
+    }
+
+    public Book(string title, string author)
+    {
+        Title = title;
+        Author = author;
+        Year = 2024;
+    }
+
+    public void DisplayInfo()
+    {
+        Console.WriteLine($"Книга: {Title}, Автор: {Author}, Год: {Year}");
+    }
+}
+
+class Program
+{
+    static void Main()
+    {
+        Book book1 = new Book();
+        Book book2 = new Book("Преступление и наказание", "Ф.М. Достоевский", 1866);
+        Book book3 = new Book("Война и мир", "Л.Н. Толстой");
+
+        book1.DisplayInfo();
+        book2.DisplayInfo();
+        book3.DisplayInfo();
+    }
+}
