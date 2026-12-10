@@ -1,0 +1,32 @@
+using System;
+
+public class Book
+{
+    public string Title = "Старое название";
+}
+
+class Program
+{
+    static void ChangeBookTitle(Book b)
+    {
+        b.Title = "Новое название";
+    }
+
+    static void ReassignBook(Book b)
+    {
+        b = new Book(); 
+        b.Title = "Совсем другая книга";
+    }
+
+    static void Main()
+    {
+        Book myBook = new Book();
+        Console.WriteLine("До: " + myBook.Title); 
+
+        ChangeBookTitle(myBook);
+        Console.WriteLine("После ChangeBookTitle: " + myBook.Title); 
+
+        ReassignBook(myBook);
+        Console.WriteLine("После ReassignBook: " + myBook.Title); 
+    }
+}
