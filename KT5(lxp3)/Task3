@@ -1,0 +1,65 @@
+using System;
+using System.Collections.Generic;
+
+public class Movie
+{
+    public string Title;
+    public Movie(string title) { Title = title; }
+}
+
+public class Seat
+{
+    public int Number;
+    public bool IsOccupied;
+    public Seat(int number) { Number = number; IsOccupied = false; }
+    public bool Reserve()
+    {
+        if (IsOccupied) return false;
+        IsOccupied = true;
+        return true;
+    }
+}
+
+public class BookingService
+{
+    public Movie SelectedMovie;
+    public List<Seat> HallSeats;
+
+    public BookingService(List<Seat> seats)
+    {
+        HallSeats = seats;
+    }
+
+    public void SelectMovie(Movie movie)
+    {
+        SelectedMovie = movie;
+    }
+
+    public bool BookSeat(int seatNumber)
+    {
+        Seat seat = HallSeats[seatNumber - 1];
+        if (seat.Reserve())
+        {
+            Console.WriteLine($"Место {seatNumber} забронировано на фильм {SelectedMovie.Title}.");
+            return true;
+        }
+        Console.WriteLine($"Место {seatNumber} уже занято.");
+        return false;
+    }
+}
+
+class Program
+{
+    static void Main()
+    {
+        List<Seat> seats = new List<Seat>();
+        for (int i = 1; i <= 10; i++) seats.Add(new Seat(i));
+
+        Movie movie = new Movie("Начало");
+        BookingService service = new BookingService(seats);
+
+        service.SelectMovie(movie);
+        service.BookSeat(1);
+        service.BookSeat(1);
+    }
+}
