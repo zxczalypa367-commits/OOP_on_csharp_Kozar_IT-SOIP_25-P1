@@ -1,0 +1,159 @@
+using System;
+using System.Collections.Generic;
+
+public class Movie
+{
+    public string Title;
+    public int Duration;
+    public Movie(string title, int duration) { Title = title; Duration = duration; }
+}
+
+public class Seat
+{
+    public int Number;
+    public bool IsOccupied;
+    public Seat(int number) { Number = number; IsOccupied = false; }
+    public bool Reserve()
+    {
+        if (IsOccupied) return false;
+        IsOccupied = true;
+        return true;
+    }
+    public void CancelReservation() { IsOccupied = false; }
+}
+
+public class Customer
+{
+    public string Name;
+    public List<Seat> BookedSeats;
+
+    public Customer(string name)
+    {
+        Name = name;
+        BookedSeats = new List<Seat>();
+    }
+}
+
+public class CinemaHall
+{
+    public List<Seat> Seats;
+
+    public CinemaHall(int seatCount)
+    {
+        Seats = new List<Seat>();
+        for (int i = 1; i <= seatCount; i++)
+        {
+            Seats.Add(new Seat(i));
+        }
+    }
+
+    public void DisplaySeats()
+    {
+        Console.Write("Схема зала: ");
+        foreach (var seat in Seats)
+        {
+            if (seat.IsOccupied)
+                Console.Write($"[{seat.Number}:X] ");
+            else
+                Console.Write($"[{seat.Number}: ] ");
+        }
+        Console.WriteLine();
+    }
+}
+
+public class BookingService
+{
+    public Movie SelectedMovie;
+    public CinemaHall Hall;
+
+    public BookingService(CinemaHall hall)
+    {
+        Hall = hall;
+    }
+
+    public void SelectMovie(Movie movie)
+    {
+        SelectedMovie = movie;
+    }
+
+    public bool BookSeat(Customer customer, int seatNumber)
+    {
+        if (seatNumber < 1 || seatNumber > Hall.Seats.Count)
+        {
+            Console.WriteLine("Неверный номер места.");
+            return false;
+        }
+
+        Seat seat = Hall.Seats[seatNumber - 1];
+        if (seat.Reserve())
+        {
+            customer.BookedSeats.Add(seat);
+            Console.WriteLine($"Клиент {customer.Name} забронировал место {seatNumber} на фильм {SelectedMovie.Title}.");
+            return true;
+        }
+        else
+        {
+            Console.WriteLine($"Место {seatNumber} уже занято.");
+            return false;
+        }
+    }
+
+    public void CancelBooking(Customer customer, int seatNumber)
+    {
+        Seat seat = Hall.Seats[seatNumber - 1];
+        if (customer.BookedSeats.Contains(seat))
+        {
+            seat.CancelReservation();
+            customer.BookedSeats.Remove(seat);
+            Console.WriteLine($"Бронирование места {seatNumber} для {customer.Name} отменено.");
+        }
+        else
+        {
+            Console.WriteLine($"У клиента {customer.Name} нет брони на место {seatNumber}.");
+        }
+    }
+}
+
+class Program
+{
+    static void Main()
+    {
+        Movie movie1 = new Movie("Интерстеллар", 169);
+        Movie movie2 = new Movie("Начало", 148);
+        
+        List<Movie> movies = new List<Movie> { movie1, movie2 };
+
+        Console.WriteLine("Список фильмов:");
+        for (int i = 0; i < movies.Count; i++)
+        {
+            Console.WriteLine($"{i + 1}. {movies[i].Title} ({movies[i].Duration} мин.)");
+        }
+
+        CinemaHall hall = new CinemaHall(10);
+        BookingService service = new BookingService(hall);
+        Customer customer = new Customer("Иван");
+
+        service.SelectMovie(movie1);
+        
+        Console.WriteLine();
+        hall.DisplaySeats();
+
+        Console.WriteLine("\nБронируем место 3...");
+        service.BookSeat(customer, 3);
+        
+        Console.WriteLine("Бронируем место 3 еще раз...");
+        service.BookSeat(customer, 3);
+
+        Console.WriteLine("Бронируем место 7...");
+        service.BookSeat(customer, 7);
+
+        Console.WriteLine();
+        hall.DisplaySeats();
+
+        Console.WriteLine("\nОтменяем бронь на место 3...");
+        service.CancelBooking(customer, 3);
+
+        Console.WriteLine();
+        hall.DisplaySeats();
+    }
+}
