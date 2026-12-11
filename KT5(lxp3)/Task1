@@ -1,0 +1,37 @@
+using System;
+
+public class Movie
+{
+    public string Title;
+    public int Duration;
+
+    public Movie(string title, int duration)
+    {
+        Title = title;
+        Duration = duration;
+    }
+}
+
+public class Seat
+{
+    public int Number;
+    public bool IsOccupied;
+
+    public Seat(int number)
+    {
+        Number = number;
+        IsOccupied = false;
+    }
+}
+
+class Program
+{
+    static void Main()
+    {
+        Movie movie = new Movie("Интерстеллар", 169);
+        Seat seat = new Seat(1);
+
+        Console.WriteLine($"Фильм: {movie.Title}, Длительность: {movie.Duration}");
+        Console.WriteLine($"Место: {seat.Number}, Занято: {seat.IsOccupied}");
+    }
+}
