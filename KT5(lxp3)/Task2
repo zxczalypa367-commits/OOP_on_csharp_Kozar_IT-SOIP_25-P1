@@ -1,0 +1,37 @@
+using System;
+
+public class Seat
+{
+    public int Number;
+    public bool IsOccupied;
+
+    public Seat(int number)
+    {
+        Number = number;
+        IsOccupied = false;
+    }
+
+    public bool Reserve()
+    {
+        if (IsOccupied)
+        {
+            return false;
+        }
+        IsOccupied = true;
+        return true;
+    }
+}
+
+class Program
+{
+    static void Main()
+    {
+        Seat seat = new Seat(1);
+
+        Console.WriteLine("Попытка забронировать свободное место:");
+        Console.WriteLine(seat.Reserve()); // True
+
+        Console.WriteLine("Попытка забронировать занятое место:");
+        Console.WriteLine(seat.Reserve()); // False
+    }
+}
