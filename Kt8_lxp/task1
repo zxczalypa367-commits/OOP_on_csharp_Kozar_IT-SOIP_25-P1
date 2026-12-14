@@ -1,0 +1,68 @@
+using System;
+using System.Collections.Generic;
+using System.Linq;
+
+public class Book
+{
+    public int Id { get; set; }
+    public string Title { get; set; }
+    public string Author { get; set; }
+}
+
+public class Program
+{
+    public static void Main()
+    {
+        List<Book> catalog = new List<Book>
+        {
+            new Book { Id = 1, Title = "Война и мир", Author = "Лев Толстой" },
+            new Book { Id = 2, Title = "Преступление и наказание", Author = "Фёдор Достоевский" },
+            new Book { Id = 3, Title = "Мастер и Маргарита", Author = "Михаил Булгаков" },
+            new Book { Id = 4, Title = "Отцы и дети", Author = "Иван Тургенев" },
+            new Book { Id = 5, Title = "Мёртвые души", Author = "Николай Гоголь" }
+        };
+
+        Dictionary<int, string> issuedBooks = new Dictionary<int, string>();
+        HashSet<string> readers = new HashSet<string>();
+
+        Console.WriteLine("Каталог книг:");
+        foreach (var book in catalog)
+            Console.WriteLine($"{book.Id}. {book.Title} — {book.Author}");
+
+        issuedBooks[1] = "Алексей";
+        readers.Add("Алексей");
+
+        issuedBooks[3] = "Мария";
+        readers.Add("Мария");
+
+        issuedBooks[5] = "Иван";
+        readers.Add("Иван");
+
+        Console.WriteLine("\nВыданные книги:");
+        foreach (var pair in issuedBooks)
+        {
+            Book book = catalog.First(b => b.Id == pair.Key);
+            Console.WriteLine($"{pair.Key}. {book.Title} — {pair.Value}");
+        }
+
+        issuedBooks.Remove(3);
+
+        Console.WriteLine("\nПосле возврата:");
+        foreach (var pair in issuedBooks)
+        {
+            Book book = catalog.First(b => b.Id == pair.Key);
+            Console.WriteLine($"{pair.Key}. {book.Title} — {pair.Value}");
+        }
+
+        Console.WriteLine("\nУникальные читатели:");
+        foreach (var reader in readers)
+            Console.WriteLine(reader);
+
+        Console.WriteLine("\nДоступные книги:");
+        foreach (var book in catalog)
+        {
+            if (!issuedBooks.ContainsKey(book.Id))
+                Console.WriteLine($"{book.Id}. {book.Title}");
+        }
+    }
+}
